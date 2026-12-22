@@ -13,7 +13,7 @@ if(!secret){msg.textContent='Нужна полная ссылка с ключо�
 const key=await crypto.subtle.importKey('raw',decode(secret),'AES-GCM',false,['decrypt']);
 const parts=new Array(31);let next=0,loaded=0;
 async function worker(){while(next<parts.length){
-const i=next++,r=await fetch('a3442b28d3dc209e372c196d/'+i+'.bin');
+const i=next++,r=await fetch('abb94d5699717001eec9b5ae/'+i+'.bin');
 if(!r.ok)throw Error('HTTP '+r.status);
 parts[i]=new Uint8Array(await r.arrayBuffer());loaded++;
 bar.value=loaded/parts.length*100;msg.textContent='Загружаем книгу · '+Math.round(bar.value)+'%';
@@ -22,7 +22,7 @@ await Promise.all(Array.from({length:4},worker));
 const bytes=new Uint8Array(parts.reduce((n,p)=>n+p.length,0));let offset=0;
 for(const p of parts){bytes.set(p,offset);offset+=p.length}
 msg.textContent='Расшифровываем…';
-const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode('o0QrKNPcIJ43LBlt')},key,bytes);
+const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode('q7lNVplxcAHuybWu')},key,bytes);
 const stream=new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'));
 const book=await new Response(stream).text();
 if('scrollRestoration' in history)history.scrollRestoration='manual';
